@@ -35,9 +35,11 @@ for name in ["index.html", "404.html"]:
             if link.startswith("#"): assert link[1:] in ids,link
             elif link.startswith("https://"):
                 if tag=="a":
-                    assert link.startswith("https://github.com/mibel10/CostaLivre2-Launcher/releases") or link=="https://github.com/mibel10/CostaLivre2-Downloads/releases/tag/build-2026-12-13", link
-                    if 'cta' in attrs.get('class','') or 'all' in attrs.get('class',''):
-                        assert link.startswith("https://github.com/mibel10/CostaLivre2-Launcher/releases")
+                    assert link.startswith("https://github.com/mibel10/CostaLivre2-Launcher/releases") or link=="https://github.com/mibel10/CostaLivre2-Downloads/releases/download/build-2026-12-13/CostaLivre2-Launcher-Linux-x64.tar.gz", link
+                    if 'all' in attrs.get('class','').split():
+                        assert link == "https://github.com/mibel10/CostaLivre2-Launcher/releases"
+                    if 'cta' in attrs.get('class','').split() and "CostaLivre2-Downloads" in link:
+                        assert link.endswith("/CostaLivre2-Launcher-Linux-x64.tar.gz")
                     assert 'appimage' not in link.lower()
             elif link != "/": assert (base / link.lstrip("/")).is_file(),link
     if name=="index.html":
