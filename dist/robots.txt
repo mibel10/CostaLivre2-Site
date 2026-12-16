@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://costalivre2.netlify.app/sitemap.xml

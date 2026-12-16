@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06171c">
+  <meta name="description" content="Conheça Costa Livre 2, um mundo aberto no litoral brasileiro. Descubra a campanha Maré de Virada, as cidades e o multiplayer. Veja as versões para Windows e Linux.">
+  <title>Costa Livre 2 | Site oficial</title>
+  <link rel="canonical" href="https://costalivre2.netlify.app/">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/costa-livre-2.png">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://costalivre2.netlify.app/">
+  <meta property="og:site_name" content="Costa Livre 2">
+  <meta property="og:title" content="Costa Livre 2 | A cidade apaga. Você acelera.">
+  <meta property="og:description" content="Um último frete, um apagão e quatro cidades à beira-mar. Explore a costa sozinho ou jogue com os amigos.">
+  <meta property="og:image" content="https://costalivre2.netlify.app/assets/social.jpg">
+  <meta property="og:image:alt" content="Arte conceitual de Costa Livre 2: um jovem e seu esportivo diante da baía ao pôr do sol.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="costa.css">
+  <script type="module" src="costa.js"></script>
+</head>
+<body id="topo">
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
+    <symbol id="road" viewBox="0 0 42 28"><path d="M1 8C10 1 15 14 24 8S34 3 41 7M1 15c9-7 14 6 23 0s10-5 17-1M1 22c9-7 14 6 23 0s10-5 17-1"/></symbol>
+  </svg>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="mast">
+    <div class="topline">
+      <a class="brand" href="#topo" aria-label="Costa Livre 2, início"><img src="assets/coast-marque.svg" width="51" height="51" alt=""><span>Costa Livre <b>2</b></span></a>
+      <nav id="links" aria-label="Principal">
+        <a href="#jornada">O jogo</a>
+        <a href="#mundo">Mundo aberto</a>
+        <a href="#campanha">Campanha</a>
+        <a href="#multiplayer">Multiplayer</a>
+        <a href="#galeria">Galeria</a>
+      </nav>
+      <a class="nav-download" href="#download"><svg aria-hidden="true"><use href="#down"/></svg> Baixar</a>
+      <button class="menu" type="button" aria-controls="links" aria-expanded="false" aria-label="Abrir menu" hidden><i></i><i></i></button>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+  <main id="conteudo">
+    <section class="poster" aria-labelledby="title" data-plane>
+      <picture class="art">
+        <source media="(max-aspect-ratio: 10/11)" srcset="assets/abertura-m.webp">
+        <img class="intro-pan" src="assets/abertura.webp" width="1672" height="941" fetchpriority="high" alt="Um jovem de casaco vermelho e um esportivo verde no alto da baía, ao pôr do sol.">
+      </picture>
+      <div class="haze" aria-hidden="true"></div>
+      <div class="fireflies" aria-hidden="true"></div>
+      <div class="wrap opening">
+        <div class="front">
+          <h1 id="title"><img alt="Costa Livre 2" src="assets/coast-wordmark.svg" width="320" height="140" fetchpriority="high"></h1>
+          <p>A cidade apaga. Você acelera.</p>
+          <a class="cta" href="#download"><svg aria-hidden="true"><use href="#down"/></svg> Baixar agora</a>
+        </div>
+      </div>
+      <div class="wrap poster-foot">
+        <a class="explore mini" href="#jornada"><span aria-hidden="true"></span>Explorar a costa</a>
+        <a class="caption zoom" data-open="abertura" href="assets/abertura.webp" aria-label="Ampliar arte conceitual da abertura">Arte conceitual <svg aria-hidden="true"><use href="#expand"/></svg></a>
+      </div>
+    </section>
+
+    <section id="jornada" class="travel" aria-labelledby="intro">
+      <div class="wrap">
+        <div class="spread">
+          <div data-reveal>
+            <p class="eyebrow"><svg aria-hidden="true"><use href="#road"/></svg> Conheça Costa Livre 2</p>
+            <h2 id="intro">Entre o <em>asfalto</em> <br>e o mar.</h2>
+          </div>
+          <p class="deck" data-reveal>Você sai pra fazer um frete e acaba no meio de um apagão. Mas dá pra deixar o rádio desligado por um tempo. Jogue basquete na rua, pesque no cais e explore a costa no seu ritmo.</p>
+        </div>
+        <section id="mundo" class="atlas" aria-label="Cidades do mundo aberto" data-switch data-reveal>
+          <div class="prints">
+            <figure id="santa-luz" data-slide>
+              <img src="assets/santa-luz.webp" width="724" height="724" alt="Fim de tarde sobre as casas coloridas e a praia de Santa Luz." decoding="async" loading="lazy">
+              <figcaption><b>Santa Luz</b> O sol atravessa as janelas da orla. Na ladeira, o último fio de luz ainda encosta nos telhados.</figcaption>
+            </figure>
+            <figure id="calado" data-slide>
+              <img src="assets/calado.webp" width="724" height="724" alt="Barcos de pesca no cais de Calado City, diante de casarões." decoding="async" loading="lazy">
+              <figcaption><b>Calado City</b> Da feira até os barcos de pesca, é o cais que dá o ritmo à cidade.</figcaption>
+            </figure>
+            <figure id="antutu" data-slide>
+              <img src="assets/antutu.webp" width="724" height="724" alt="O trem elevado passando entre os prédios de Antutu City." decoding="async" loading="lazy">
+              <figcaption><b>Antutu City</b> À sombra dos prédios, as praças do centro são uma pausa no trânsito da avenida.</figcaption>
+            </figure>
+            <figure id="vice" data-slide>
+              <img src="assets/curva-m.webp" width="920" height="613" alt="Um carro na descida com as luzes da praia ao fundo." decoding="async" loading="lazy">
+              <figcaption><b>Vice City</b> As luzes acendem na avenida. Lá do alto do Mirante, cada curva acompanha a baía.</figcaption>
+            </figure>
+          </div>
+          <div class="choose">
+            <p class="mini">Mundo aberto <span>/</span> Quatro cidades</p>
+            <div class="places" hidden role="group" aria-label="Escolha uma cidade">
+              <button type="button" aria-controls="santa-luz" aria-pressed="true"><small>01</small> Santa Luz<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <button type="button" aria-controls="calado" aria-pressed="false"><small>02</small> Calado City<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <button type="button" aria-controls="antutu" aria-pressed="false"><small>03</small> Antutu City<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <button type="button" aria-controls="vice" aria-pressed="false"><small>04</small> Vice City<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            </div>
+            <p class="caption">Ilustrações conceituais da costa</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="story panorama" id="campanha" aria-labelledby="story-title" data-plane>
+      <picture class="art">
+        <source media="(max-width: 860px)" srcset="assets/porto-m.webp">
+        <img src="assets/porto.webp" width="1536" height="1024" alt="Uma Kombi à beira do cais sob a chuva, cercada pelos guindastes." loading="lazy" decoding="async">
+      </picture>
+      <div class="wrap">
+        <div class="story-text" data-reveal>
+          <p class="eyebrow">Campanha solo <span>/</span> 16 capítulos</p>
+          <h2 id="story-title">Maré de <br><em>Virada.</em></h2>
+          <p class="deck">Pegar a Kombi do Rui, levar a mesa de som até o palco e voltar pra casa. Era o plano. A luz da orla cai, e Lia te chama pelo rádio.</p>
+          <blockquote>“O apagão não pegou só o show. Deixa teu rádio ligado.”</blockquote>
+          <details>
+            <summary>Os primeiros capítulos <span aria-hidden="true"></span></summary>
+            <ol>
+              <li>O Último Frete da Noite</li>
+              <li>Gnarly: Luz de Emergência</li>
+              <li>A Barca das 00:17</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+      <a class="caption zoom" data-open="porto" href="assets/porto.webp" aria-label="Ampliar arte conceitual do cais">Arte conceitual <svg aria-hidden="true"><use href="#expand"/></svg></a>
+    </section>
+
+    <section id="gameplay" aria-labelledby="garage-title" class="garage">
+      <div class="wrap">
+        <div class="spread">
+          <div data-reveal><p class="eyebrow"><svg aria-hidden="true"><use href="#road"/></svg> Gameplay</p>
+            <h2 id="garage-title">Da <em>oficina</em> <br>pra rua.</h2></div>
+          <p class="deck" data-reveal>Mude a pintura, ajuste a suspensão e leve seu carro pra uma volta. Acerte a entrada da curva no drift ou vá de frete pela orla com a Kombi do Rui.</p>
+        </div>
+        <div data-reveal data-switch class="showroom" role="group" aria-label="Veículos do jogo">
+          <div class="models">
+            <figure id="vento" data-slide>
+              <img src="assets/Vento.webp" alt="Esportivo verde-limão com rodas pretas, visto de frente e de lado." width="1024" height="640" decoding="async" loading="lazy">
+              <figcaption><strong>Vento Corsa</strong><span class="mini">Esportivo</span></figcaption>
+            </figure>
+            <figure id="kombi" data-slide>
+              <img src="assets/Kombi.webp" alt="Kombi turquesa e creme da frota, com faróis redondos." width="1024" height="640" decoding="async" loading="lazy">
+              <figcaption><strong>Kombi</strong><span class="mini">Utilitário</span></figcaption>
+            </figure>
+            <figure id="samba" data-slide>
+              <img src="assets/Samba.webp" alt="Cupê Samba 78 rosa com faróis duplos e detalhe preto na lateral." width="1024" height="640" decoding="async" loading="lazy">
+              <figcaption><strong>Samba 78</strong><span class="mini">Clássico</span></figcaption>
+            </figure>
+          </div>
+          <div class="garage-strip">
+            <p class="caption">Modelos 3D do jogo <span>/</span> Renders de produção</p>
+            <div class="vehicle-picks" hidden role="group" aria-label="Escolha um veículo">
+              <button type="button" aria-pressed="true" aria-controls="vento">Vento Corsa</button>
+              <button type="button" aria-pressed="false" aria-controls="kombi">Kombi</button>
+              <button type="button" aria-pressed="false" aria-controls="samba">Samba 78</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="crew panorama" id="multiplayer" aria-labelledby="crew-title" data-plane>
+      <picture class="art">
+        <source media="(max-width: 860px)" srcset="assets/curva-m.webp">
+        <img src="assets/curva.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Na estrada à noite, as luzes de um carro acompanham a curva do litoral.">
+      </picture>
+      <div class="wrap">
+        <div class="crew-text" data-reveal>
+          <p class="eyebrow">Multiplayer <span>/</span> Rede local e internet</p>
+          <h2 id="crew-title">Quem vai <br><em>contigo?</em></h2>
+          <p class="deck">Abra uma sala privada pra sua turma ou encontre gente nas salas públicas. Combine o ponto de encontro pelo chat de texto e reúna o grupo para um assalto.</p>
+        </div>
+      </div>
+      <a class="caption zoom" data-open="curva" href="assets/curva.webp" aria-label="Ampliar arte conceitual da estrada">Arte conceitual <svg aria-hidden="true"><use href="#expand"/></svg></a>
+    </section>
+
+    <section class="gallery" id="galeria" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="spread" data-reveal>
+          <div><p class="eyebrow"><svg aria-hidden="true"><use href="#road"/></svg> Galeria</p><h2 id="gallery-title">A costa <em>em foco.</em></h2></div>
+          <p>Artes conceituais e modelos 3D do projeto. As imagens não são capturas de gameplay.</p>
+        </div>
+        <div class="stills" data-reveal>
+          <a href="assets/mirante.webp" data-image="mirante"><img src="assets/mirante-m.webp" alt="Um homem encostado no carro observa a cidade diante do mar." width="920" height="613" decoding="async" loading="lazy"><span>O mirante<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+          <a href="assets/porto.webp" data-image="porto"><img src="assets/porto-m.webp" alt="A Kombi no porto depois da chuva." width="920" height="613" decoding="async" loading="lazy"><span>Plantão no cais<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+          <a href="assets/curva.webp" data-image="curva"><img src="assets/curva-m.webp" alt="O carro em curva na estrada iluminada." width="920" height="613" decoding="async" loading="lazy"><span>A descida<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+          <a href="assets/santa-luz.webp" data-image="santa-luz"><img src="assets/santa-luz.webp" alt="A orla de Santa Luz no fim da tarde." width="724" height="724" decoding="async" loading="lazy"><span>Santa Luz<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+          <a href="assets/calado.webp" data-image="calado"><img src="assets/calado.webp" alt="Barcos no cais de Calado City." width="724" height="724" decoding="async" loading="lazy"><span>Calado City<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+          <a href="assets/antutu.webp" data-image="antutu"><img src="assets/antutu.webp" alt="Trem elevado diante das torres de Antutu City." width="724" height="724" decoding="async" loading="lazy"><span>Antutu City<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+          <a href="assets/abertura.webp" data-image="abertura"><img src="assets/abertura.webp" alt="Um jovem contempla a luz do pôr do sol sobre a baía ao lado de um esportivo." width="1672" height="941" decoding="async" loading="lazy"><span>A última luz<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+          <a href="assets/Vento.webp" data-image="Vento" data-kind="Modelo 3D"><img src="assets/Vento.webp" alt="Modelo do Vento Corsa verde-limão." width="1024" height="640" decoding="async" loading="lazy"><span>Vento Corsa<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+          <a href="assets/Kombi.webp" data-image="Kombi" data-kind="Modelo 3D"><img src="assets/Kombi.webp" alt="Modelo da Kombi turquesa e creme." width="1024" height="640" decoding="async" loading="lazy"><span>Kombi<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+          <a href="assets/Samba.webp" data-image="Samba" data-kind="Modelo 3D"><img src="assets/Samba.webp" alt="Modelo do Samba 78 rosa." width="1024" height="640" decoding="async" loading="lazy"><span>Samba 78<svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="get" aria-labelledby="get-title">
+      <div class="wrap">
+        <div class="get-title" data-reveal>
+          <img src="assets/costa-livre-2.png" width="92" height="92" alt="Ícone do launcher Costa Livre 2" loading="lazy" decoding="async">
+          <p class="eyebrow">Launcher oficial <span>/</span> PC</p>
+          <h2 id="get-title">Baixar <em>agora.</em></h2>
+        </div>
+        <div class="systems" data-reveal>
+          <article>
+            <h3>Windows <small>x64 · v0.3.5</small></h3>
+            <p>Abra o instalador e siga as instruções.</p>
+            <a class="cta" href="https://github.com/mibel10/CostaLivre2-Launcher/releases/download/v0.3.5/CostaLivre2-Launcher-Setup-x64.exe"><svg aria-hidden="true"><use href="#down"/></svg>Baixar para Windows <span>.exe</span></a>
+            <p class="source">GitHub Releases · CostaLivre2-Launcher</p>
+          </article>
+          <article>
+            <h3>Linux <small>x64</small></h3>
+            <p>Extraia o pacote e abra o launcher.</p>
+            <a class="cta" href="https://github.com/mibel10/CostaLivre2-Downloads/releases/download/build-2026-12-13/CostaLivre2-Launcher-Linux-x64.tar.gz"><svg aria-hidden="true"><use href="#down"/></svg>Baixar para Linux <span>.tar.gz</span></a>
+            <p class="source">Para jogar, use Proton com umu-run ou Wine.</p>
+          </article>
+        </div>
+        <p class="install">Nas opções do launcher, ative as versões beta do jogo e clique em <strong>Instalar</strong>.</p>
+        <a class="all" href="https://github.com/mibel10/CostaLivre2-Launcher/releases">Ver todas as versões <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#topo"><img src="assets/coast-marque.svg" alt="" width="42" height="42"><span>Costa Livre <b>2</b></span></a>
+      <p>Calado Studios · Jogo em desenvolvimento</p>
+      <button id="motion" type="button" hidden aria-pressed="false">Reduzir movimento</button>
+      <a class="back" href="#topo">Voltar ao topo <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-labelledby="frame-title">
+    <button class="circle dismiss" type="button" aria-label="Fechar galeria" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="window"></div>
+    <div class="lightbar">
+      <div class="description" aria-live="polite" aria-atomic="true"><h3 id="frame-title"></h3><p class="caption"></p></div>
+      <div class="stepper">
+        <button class="circle prev" type="button" aria-label="Imagem anterior"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="circle next" type="button" aria-label="Próxima imagem"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
