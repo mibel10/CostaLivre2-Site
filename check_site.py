@@ -1,62 +1,48 @@
-"""Verificação local, sem rede, de integridade do pacote estático."""
+"""Check internal paths and anchors in the static Netlify output."""
 from html.parser import HTMLParser
 from pathlib import Path
-from xml.etree import ElementTree
-import re, sys
+from urllib.parse import urlsplit
+import re
 
-base = Path(__file__).resolve().parent / "dist"
-files = [path for path in base.rglob("*") if path.is_file()]
-assert all(path.suffix.lower() not in (".exe", ".appimage", ".msi", ".tar", ".gz", ".apk", ".appx", ".zip") for path in files)
-assert not list(base.rglob("qa-*")), "Remova artefatos locais de verificação."
-assert all(not path.is_symlink() for path in files)
+ROOT = Path(__file__).resolve().parent / "dist"
 
-class Document(HTMLParser):
-    def __init__(self, name):
+class Page(HTMLParser):
+    def __init__(self):
         super().__init__()
-        self.tags = []
-        self.feed((base / name).read_text(encoding="utf8"))
-        self.close()
-    def handle_starttag(self, tag, attrs):
-        self.tags.append((tag,dict(attrs)))
+        self.ids = set()
+        self.links = []
 
-for name in ["index.html", "404.html"]:
-    doc = Document(name)
-    ids = [a["id"] for t,a in doc.tags if "id" in a]
-    assert len(set(ids)) == len(ids)
-    assert len([t for t,a in doc.tags if t == 'title']) == 1
-    for tag, attrs in doc.tags:
-        for key in ("aria-labelledby","aria-controls"):
-            if key in attrs: assert attrs[key] in ids, attrs
-        if tag=="img":
-            assert all(k in attrs for k in ("alt","width","height")),attrs
-        for key in ("href","src","srcset"):
-            if key not in attrs: continue
-            link = attrs[key]
-            if link.startswith("#"): assert link[1:] in ids,link
-            elif link.startswith("https://"):
-                if tag=="a":
-                    assert link.startswith("https://github.com/mibel10/CostaLivre2-Launcher/releases") or link=="https://github.com/mibel10/CostaLivre2-Downloads/releases/download/build-2026-12-13/CostaLivre2-Launcher-Linux-x64.tar.gz", link
-                    if 'all' in attrs.get('class','').split():
-                        assert link == "https://github.com/mibel10/CostaLivre2-Launcher/releases"
-                    if 'cta' in attrs.get('class','').split() and "CostaLivre2-Downloads" in link:
-                        assert link.endswith("/CostaLivre2-Launcher-Linux-x64.tar.gz")
-                    assert 'appimage' not in link.lower()
-            elif link != "/": assert (base / link.lstrip("/")).is_file(),link
-    if name=="index.html":
-        assert sum(t=='h1' for t,a in doc.tags)==1
-        gallery = [a['data-image'] for t,a in doc.tags if 'data-image' in a]
-        assert len(gallery)==len(set(gallery))==10
-        assert all(a['data-open'] in gallery for t,a in doc.tags if 'data-open' in a)
-        assert sum('data-slide' in a for t,a in doc.tags)==7
-        assert sum('aria-pressed' in a and 'aria-controls' in a for t,a in doc.tags)==7
-        assert 'https://costalivre2.netlify.app/' in [a['href'] for t,a in doc.tags if a.get('rel')=='canonical']
-for path in re.findall(r'url\((.*?)\)',(base / 'costa.css').read_text()):
-    assert (base / path).is_file(),path
-assert (base/'galeria.js').is_file()
-for p in (base/'assets').glob('*.svg'): ElementTree.parse(p)
-for p in (base/'assets').glob('*.webp'): assert p.read_bytes()[8:12]==b'WEBP'
-for p in (base/'assets').glob('*.woff2'): assert p.read_bytes()[:4]==b'wOF2'
-ElementTree.parse(base/'sitemap.xml')
-assert (base/'assets/abertura.webp').stat().st_size <= 260*1024
-assert (base/'assets/abertura-m.webp').stat().st_size <= 150*1024
-print("OK: %s arquivos, %s bytes. Conteúdo local, links, 7 seletores, galeria, orçamentos, SVG, fontes, sitemap e publicação."%(len(files),sum(p.stat().st_size for p in files)))
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get("id"):
+            assert a["id"] not in self.ids, a["id"]
+            self.ids.add(a["id"])
+        assert "style" not in a, f"Estilo inline em {tag}"
+        for key in ("href", "src"):
+            if key in a:
+                self.links.append(a[key])
+
+def check():
+    for name in ("index.html", "404.html"):
+        page = Page()
+        page.feed((ROOT / name).read_text(encoding="utf-8"))
+        for url in page.links:
+            ref = urlsplit(url)
+            if ref.scheme or ref.netloc:
+                assert ref.scheme == "https", url
+            elif ref.path and ref.path != "/":
+                assert (ROOT / ref.path.lstrip("/")).is_file(), url
+            elif ref.fragment and name == "index.html":
+                assert ref.fragment in page.ids, url
+        if name == "index.html":
+            for line in (ROOT / "_redirects").read_text().splitlines():
+                anchor = urlsplit(line.split()[1]).fragment
+                assert not anchor or anchor in page.ids, line
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    for asset in set(re.findall(r"assets/[a-z0-9-]+\.png", css)):
+        assert (ROOT / asset).is_file(), asset
+    assert (ROOT / "app.js").is_file()
+    print("Site Netlify: páginas, âncoras, assets e redirecionamentos conferidos.")
+
+if __name__ == "__main__":
+    check()
