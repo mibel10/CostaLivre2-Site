@@ -56,6 +56,13 @@ def check():
                 ref = urlsplit(url)
                 assert not (ref.hostname == "github.com" and
                             ref.path.split("/")[1:3] == ["mibel10", "CostaLivre2"]), url
+            preview = "https://github.com/mibel10/CostaLivre2-Downloads/releases"
+            required_fallbacks = {
+                f"{preview}/download/build-2026-12-13/CostaLivre2-Launcher-Linux-x64.tar.gz",
+                f"{preview}/download/build-2026-12-13/CostaLivre2Android.apk",
+                f"{preview}/tag/build-2026-12-13",
+            }
+            assert required_fallbacks <= set(page.links), required_fallbacks - set(page.links)
             assert page.social_image
             assert (ROOT / urlsplit(page.social_image).path.lstrip("/")).is_file()
             for line in (ROOT / "_redirects").read_text().splitlines():
