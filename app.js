@@ -35,29 +35,35 @@
   };
 
   if (toggle && nav) {
+    const compact = win.matchMedia('(max-width: 820px)');
+    doc.documentElement.classList.add('has-menu');
     toggle.addEventListener('click', () => {
       const open = !toggle.classList.contains('is-open');
       setMenu(open);
     });
 
-    // Close when clicking a nav link
     nav.querySelectorAll('a[href^="#"]').forEach((a) => {
-      a.addEventListener('click', () => setMenu(false));
+      a.addEventListener('click', (event) => {
+        if (!compact.matches || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        setMenu(false);
+        const destination = doc.getElementById(a.hash.slice(1));
+        if (destination) {
+          destination.setAttribute('tabindex', '-1');
+          destination.focus({ preventScroll: true });
+        }
+      });
     });
 
-    // Close on Escape
-    doc.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') setMenu(false);
+    doc.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
+      event.preventDefault();
+      setMenu(false);
+      toggle.focus();
     });
 
-    // Reset on resize to desktop
-    let resizeTimer;
-    win.addEventListener('resize', () => {
-      win.clearTimeout(resizeTimer);
-      resizeTimer = win.setTimeout(() => {
-        if (win.innerWidth > 820) setMenu(false);
-      }, 100);
-    });
+    const resetMenu = () => { if (!compact.matches) setMenu(false); };
+    if (compact.addEventListener) compact.addEventListener('change', resetMenu);
+    else if (compact.addListener) compact.addListener(resetMenu);
   }
 
   // ---------- Reveal on scroll ----------
@@ -73,6 +79,7 @@
     }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
 
     revealItems.forEach((el) => io.observe(el));
+    doc.documentElement.classList.add('has-reveal');
   } else {
     revealItems.forEach((el) => el.classList.add('is-visible'));
   }
@@ -142,21 +149,19 @@
     win.requestAnimationFrame(updateParallax);
   };
 
-  if (!prefersReduced.matches) {
-    win.addEventListener('scroll', requestParallax, { passive: true });
-    win.addEventListener('resize', requestParallax);
-    requestParallax();
-  }
-
-  // If user toggles reduced motion, reset transforms
   const handleMotionChange = () => {
     if (prefersReduced.matches) {
+      win.removeEventListener('scroll', requestParallax);
+      win.removeEventListener('resize', requestParallax);
       [heroImage, breakImg, finaleImg].forEach((el) => { if (el) el.style.transform = ''; });
       revealItems.forEach((el) => el.classList.add('is-visible'));
     } else {
+      win.addEventListener('scroll', requestParallax, { passive: true });
+      win.addEventListener('resize', requestParallax);
       requestParallax();
     }
   };
+  handleMotionChange();
   if (prefersReduced.addEventListener) {
     prefersReduced.addEventListener('change', handleMotionChange);
   } else if (prefersReduced.addListener) {
@@ -173,6 +178,7 @@
     let raf = null;
 
     const renderGlow = () => {
+      if (prefersReduced.matches) { raf = null; return; }
       gx += (tx - gx) * 0.12;
       gy += (ty - gy) * 0.12;
       glow.style.transform = `translate(${gx - 240}px, ${gy - 240}px)`;

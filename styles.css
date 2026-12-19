@@ -325,7 +325,7 @@ em { font-style: italic; }
   inset: -4% 0;
   background-image:
     linear-gradient(180deg, rgba(10,10,10,0.1) 0%, rgba(10,10,10,0.0) 30%),
-    url('assets/hero.png');
+    url('assets/hero.webp');
   background-size: cover;
   background-position: center 45%;
   filter: saturate(0.55) brightness(0.62) contrast(1.05);
@@ -879,7 +879,7 @@ em { font-style: italic; }
 .break-banner-img {
   position: absolute;
   inset: -5% 0;
-  background-image: url('assets/vicecity.png');
+  background-image: url('assets/vicecity.webp');
   background-size: cover;
   background-position: center 50%;
   filter: saturate(0.25) brightness(0.55) sepia(0.15);
@@ -1189,7 +1189,7 @@ em { font-style: italic; }
 .finale-img {
   position: absolute;
   inset: -5% 0;
-  background-image: url('assets/praia.png');
+  background-image: url('assets/praia.webp');
   background-size: cover;
   background-position: center 55%;
   filter: saturate(0.2) brightness(0.48);
@@ -1298,13 +1298,13 @@ em { font-style: italic; }
 /* ===========================================
    REVEAL ANIMATIONS
    =========================================== */
-.reveal {
+.has-reveal .reveal {
   opacity: 0;
   transform: translateY(26px);
   transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
 }
-.reveal.is-visible {
+.has-reveal .reveal.is-visible,
+.has-reveal .reveal:focus-within {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1364,8 +1364,8 @@ em { font-style: italic; }
 }
 
 @media (max-width: 820px) {
-  .menu-toggle { display: inline-flex; }
-  .site-nav {
+  .has-menu .menu-toggle { display: inline-flex; }
+  .has-menu .site-nav {
     position: absolute;
     top: calc(100% + 10px);
     left: 16px;
@@ -1380,7 +1380,11 @@ em { font-style: italic; }
     gap: 8px;
     display: none;
   }
-  .site-nav.is-open { display: flex; }
+  .has-menu .site-nav.is-open { display: flex; }
+  html:not(.has-menu) .site-header { position: relative; display: grid; gap: 0.5rem; }
+  html:not(.has-menu) .site-nav { flex-wrap: wrap; gap: 0.15rem 1rem; }
+  html:not(.has-menu) .nav-link { width: auto; }
+  html:not(.has-menu) .nav-link--cta { margin-top: 0; }
   .nav-link { display: block; width: 100%; padding: 10px 0; }
   .nav-link--cta { margin-left: 0; margin-top: 8px; width: auto; }
   .site-header { padding: 18px 20px; }
@@ -1422,4 +1426,21 @@ em { font-style: italic; }
   }
   .reveal { opacity: 1 !important; transform: none !important; }
   .ticker-track { animation: none; }
+  .cursor-glow { display: none !important; }
 }
+
+
+/* A seção de download continua legível sem scripts ou animações. */
+section[id] { scroll-margin-top: 5rem; }
+.skip-link {
+  position: fixed; top: 0.75rem; left: 0.75rem; padding: 0.75rem 1rem;
+  z-index: 1000; color: #14110d; background: var(--accent);
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: none; }
+.platform-action { color: var(--accent); font-size: 0.83rem; font-weight: 700; margin-top: -12px; }
+.install-guide { margin: -16px 0 28px; border-block: 1px solid var(--line); }
+.install-guide summary { min-height: 44px; padding: 12px 0; cursor: pointer; color: var(--ink); font-weight: 700; }
+.install-guide dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; padding: 0 0 1.25rem; margin: 0; }
+.install-guide dt { color: var(--accent); font-weight: 700; }
+.install-guide dd { color: var(--ink-muted); margin: 0.25rem 0 0; font-size: 0.92rem; }

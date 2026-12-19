@@ -43,7 +43,7 @@ def build():
             rules.append(rule)
         return f'class="{names} {tag}"'
 
-    html = re.sub(r"""class="([^"]+)" style="--bg:url\('assets/([a-z0-9-]+\.png)'\);" """.strip(),
+    html = re.sub(r"""class="([^"]+)" style="--bg:url\('assets/([a-z0-9-]+\.(?:png|webp))'\);" """.strip(),
                   background, html)
     if re.search(r"\sstyle\s*=", html, re.IGNORECASE):
         raise ValueError("Converta estilos inline em classes para manter o CSP")
@@ -52,7 +52,7 @@ def build():
     with TemporaryDirectory(prefix=".deploy-", dir=ROOT) as tmp:
         stage = Path(tmp) / "dist"
         (stage / "assets").mkdir(parents=True)
-        all_assets = set(re.findall(r"assets/([a-z0-9-]+\.png)", html + "\n" + css + "\n" + "\n".join(rules)))
+        all_assets = set(re.findall(r"assets/([a-z0-9-]+\.(?:png|webp))", html + "\n" + css + "\n" + "\n".join(rules)))
         for asset in sorted(all_assets):
             copyfile(ROOT / "assets" / asset, stage / "assets" / asset)
         for name in ("app.js", "favicon.svg", "robots.txt", "sitemap.xml"):
