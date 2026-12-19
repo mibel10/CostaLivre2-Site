@@ -50,12 +50,12 @@ def check():
                 assert match.scheme == "https" and match.netloc == "github.com", url
                 assert match.path.startswith("/mibel10/CostaLivre2-"), url
                 assert "/releases/" in match.path and "appimage" not in match.path.lower(), url
-                if platform == "windows":
-                    assert match.path.startswith("/mibel10/CostaLivre2-Launcher/releases/tag/"), url
-                if platform == "linux":
-                    assert match.path.endswith("/CostaLivre2-Launcher-Linux-x64.tar.gz"), url
-                if platform in {"android", "xbox"}:
-                    assert match.path.startswith("/mibel10/CostaLivre2-Downloads/releases/tag/"), url
+                repo = "CostaLivre2-Launcher" if platform in {"windows", "linux"} else "CostaLivre2-Downloads"
+                assert match.path == f"/mibel10/{repo}/releases/latest", url
+            for url in page.links:
+                ref = urlsplit(url)
+                assert not (ref.hostname == "github.com" and
+                            ref.path.split("/")[1:3] == ["mibel10", "CostaLivre2"]), url
             assert page.social_image
             assert (ROOT / urlsplit(page.social_image).path.lstrip("/")).is_file()
             for line in (ROOT / "_redirects").read_text().splitlines():
